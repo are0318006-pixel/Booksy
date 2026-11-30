@@ -1,19 +1,131 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
+
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Recreación · Inicio</title>
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body>
-    <header>
-      <!-- Tu marca, no la del sitio original -->
+    <title>Silla Urbana — Barbería y Agenda de Precisión</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="container topbar__inner">
+            <a href="#inicio" class="brand" aria-label="Silla Urbana Inicio">
+                <svg class="brand__logo" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+                    <rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#16181c" stroke="#d4af6a"
+                        stroke-width="1.5" />
+                    <path d="M10 12h14M10 17h10M10 22h14" stroke="#d4af6a" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+                <div class="brand__text">
+                    <span class="brand__name">Silla Urbana</span>
+                    <span class="brand__sub">ATELIER DE BARBERÍA</span>
+                </div>
+            </a>
+
+            <nav class="nav" aria-label="Navegación principal">
+                <a href="#inicio">Inicio</a>
+                <a href="#servicios">Servicios</a>
+                <a href="#reservas">Reservas y Cola</a>
+            </nav>
+        </div>
     </header>
+
     <main>
-      <!-- Pantalla 1 de 3 -->
+        <!-- PANTALLA 1: INICIO -->
+        <section id="inicio" class="screen hero">
+            <div class="container hero__grid">
+                <div class="hero__content">
+                    <p class="eyebrow">Barbería contemporánea</p>
+                    <h1>Precisión en cada corte, puntualidad en cada turno.</h1>
+                    <p class="lead">
+                        En Silla Urbana combinamos oficio clásico y una agenda ordenada por intervalos de tiempo
+                        para evitar choques de horario y mantener tu turno claro.
+                    </p>
+                    <div class="hero__actions">
+                        <a href="#reservas" class="btn btn--gold">Agendar cita</a>
+                        <a href="#servicios" class="btn btn--outline">Explorar servicios</a>
+                    </div>
+                </div>
+
+                <div class="hero__visual">
+                    <figure class="photo-card photo-card--hero">
+                        <img src="assets/hero-barberia.jpg"
+                            alt="Barbero atendiendo a un cliente en sillón de cuero dentro de Silla Urbana" width="1200"
+                            height="800" class="hero__img" />
+                        <figcaption class="photo-caption">Atención personalizada en silla</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- PANTALLA 2: SERVICIOS -->
+        <section id="servicios" class="screen section">
+            <div class="container">
+                <div class="section__head">
+                    <p class="eyebrow">Carta de servicios</p>
+                    <h2>Estilos y duración por bloque</h2>
+                    <p class="muted">
+                        Cada servicio reserva un intervalo exacto en minutos para garantizar una atención sin prisas.
+                    </p>
+                </div>
+                <div id="lista-servicios" class="services-grid"></div>
+            </div>
+        </section>
+
+        <!-- PANTALLA 3: RESERVAS Y COLA -->
+        <section id="reservas" class="screen section section--elevated">
+            <div class="container">
+                <div class="section__head">
+                    <p class="eyebrow">Agenda inteligente</p>
+                    <h2>Reserva y cola ordenada del día</h2>
+                    <p class="muted">
+                        El sistema ordena los intervalos y detecta automáticamente cualquier cruce con reservas
+                        existentes.
+                    </p>
+                </div>
+
+                <div class="booking-layout">
+                    <form id="form-reserva" class="card booking-form">
+                        <label for="cliente">
+                            Nombre del cliente
+                            <input id="cliente" name="cliente" type="text" placeholder="Ej. Andrés Rojas" required />
+                        </label>
+
+                        <label for="servicio">
+                            Servicio
+                            <select id="servicio" name="servicio"></select>
+                        </label>
+
+                        <label for="hora-inicio">
+                            Hora de inicio
+                            <input id="hora-inicio" name="hora-inicio" type="time" value="09:30" required />
+                        </label>
+
+                        <button type="submit" class="btn btn--gold btn--full">Confirmar turno</button>
+                        <p id="mensaje-estado" class="status-msg" role="status" aria-live="polite"></p>
+                    </form>
+
+                    <div class="card queue-panel">
+                        <div class="queue-panel__header">
+                            <h3>Cola ordenada del día</h3>
+                            <span id="contador-turnos" class="badge">0 turnos</span>
+                        </div>
+                        <div id="lista-turnos" class="queue-list"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
-    <footer></footer>
-    <script src="./main.js"></script>
-  </body>
+
+    <footer class="footer">
+        <div class="container footer__inner">
+            <span>Silla Urbana · Proyecto Booksy</span>
+            <span>HTML, CSS y JS puro</span>
+        </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+</body>
+
 </html>
