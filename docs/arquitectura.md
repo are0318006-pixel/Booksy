@@ -85,3 +85,11 @@ flowchart LR
 ```
 
 Actualiza esta sección con las funcionalidades de tu producto (historia H2.1).
+
+## Funcionalidades de Silla Urbana (H2.1)
+
+- **src/reservas/**: gestión de citas, detección de choques de horario ordenando intervalos y control de disponibilidad (eserva.model.ts, eserva.repository.ts, eserva.routes.ts, eserva.api.ts, eserva.view.ts).
+- **src/servicios/**: catálogo de servicios de barbería, precios y duración (servicio.model.ts, servicio.repository.ts, servicio.routes.ts, servicio.api.ts, servicio.view.ts).
+- **src/cola/**: cola de turnos del día y orden de atención (cola.model.ts, cola.repository.ts, cola.routes.ts, cola.api.ts, cola.view.ts).
+- **src/barberos/**: barberos activos, sillas y horarios de atención (arbero.model.ts, arbero.repository.ts, arbero.routes.ts, arbero.api.ts, arbero.view.ts).
+- **src/clientes/**: registro y datos de clientes de la barbería (cliente.model.ts, cliente.repository.ts, cliente.routes.ts, cliente.api.ts, cliente.view.ts).
